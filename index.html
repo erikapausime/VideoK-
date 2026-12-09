@@ -10,11 +10,11 @@
 
 :root{
     --red:#e53935;
-    --ink:#222;
-    --muted:#666;
-    --bg:#f4f4f4;
-    --card:#ffffff;
-    --border:#d8d8d8;
+    --ink:#ffffff;
+    --muted:#d0d0d0;
+    --bg:#181818;
+    --card:#242424;
+    --border:#444;
 }
 
 *{
@@ -26,8 +26,8 @@ body{
     max-width:1000px;
     margin:auto;
     padding:20px;
-    background:var(--bg);
-    color:var(--ink);
+    background:#181818;
+    color:white;
 }
 
 .topo{
@@ -40,12 +40,12 @@ body{
     max-width:80%;
     border-radius:20px;
     margin-bottom:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,.20);
+    box-shadow:0 4px 20px rgba(0,0,0,.5);
 }
 
 h1{
     text-align:center;
-    color:var(--red);
+    color:#ff4d4d;
     font-size:42px;
     font-weight:bold;
     margin:10px 0;
@@ -53,7 +53,7 @@ h1{
 
 .sub{
     text-align:center;
-    color:var(--muted);
+    color:#d0d0d0;
     font-size:18px;
     margin-bottom:25px;
 }
@@ -63,52 +63,59 @@ h1{
     padding:16px;
     font-size:18px;
     border-radius:10px;
-    border:1px solid var(--border);
+    border:1px solid #444;
+    background:#2d2d2d;
+    color:white;
     margin-bottom:14px;
     outline:none;
 }
 
+#busca::placeholder{
+    color:#aaaaaa;
+}
+
 #busca:focus{
-    border-color:var(--red);
-    box-shadow:0 0 0 3px rgba(229,57,53,.12);
+    border-color:#ff4d4d;
+    box-shadow:0 0 0 3px rgba(255,77,77,.2);
 }
 
 .total{
     margin:0 0 15px;
-    color:var(--muted);
+    color:#d0d0d0;
 }
 
 .card{
-    background:var(--card);
+    background:#242424;
     border-radius:10px;
     padding:15px;
     margin-bottom:10px;
-    box-shadow:0 2px 6px rgba(0,0,0,.09);
+    box-shadow:0 2px 8px rgba(0,0,0,.4);
 }
 
 .codigo{
-    color:var(--red);
+    color:#ff4d4d;
     font-weight:bold;
     font-size:22px;
 }
 
 .cantor{
+    color:white;
     font-size:18px;
     font-weight:bold;
     margin-top:5px;
 }
 
 .musica{
-    color:#555;
+    color:#cfcfcf;
     margin-top:3px;
 }
 
 .aviso{
-    background:#fff7e6;
-    border:1px solid #f1d18a;
+    background:#2a2a2a;
+    border:1px solid #555;
     border-radius:9px;
     padding:12px;
-    color:#6b4b00;
+    color:#ffd580;
 }
 
 @media(max-width:520px){
@@ -129,84 +136,3 @@ h1{
         padding:13px;
     }
 }
-
-</style>
-</head>
-
-<body>
-
-<div class="topo">
-
-    <img
-        src="Cantora.png"
-        alt="Cantora"
-        class="hero"
-    >
-
-    <h1>🎤 Videokê das Amigas</h1>
-
-    <p class="sub">
-        🎶 Escolha sua música, anote o código e venha cantar com as amigas!
-    </p>
-
-</div>
-
-<input
-    type="search"
-    id="busca"
-    placeholder="Ex.: Roberto Carlos, Evidências ou 4714"
-    autocomplete="off"
-    autofocus
->
-
-<div class="total" id="total"></div>
-
-<div id="lista"></div>
-
-<script src="musicas.js"></script>
-
-<script>
-
-const busca = document.getElementById('busca');
-const lista = document.getElementById('lista');
-const total = document.getElementById('total');
-
-const normalizar = s =>
-(s ?? '')
-.toString()
-.normalize('NFD')
-.replace(/[\u0300-\u036f]/g,'')
-.toLowerCase()
-.trim();
-
-const escapar = s =>
-(s ?? '')
-.toString()
-.replace(/[&<>"]/g,
-c => ({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;'
-}[c]));
-
-function buscar(){
-
-    const termo = normalizar(busca.value);
-
-    if(!termo){
-
-        total.textContent =
-        `${musicas.length.toLocaleString('pt-BR')} músicas no catálogo`;
-
-        lista.innerHTML =
-        '<div class="aviso">Digite um cantor, uma música ou um código para começar.</div>';
-
-        return;
-    }
-
-    const resultado = musicas.filter(x =>
-
-        normalizar(x.codigo).includes(termo) ||
-        normalizar(x.cantor).includes(termo) ||
-        
