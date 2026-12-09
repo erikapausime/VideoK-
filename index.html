@@ -138,18 +138,107 @@ h1{
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="topo">
 
-<img src="Cantora.png" alt="Cantora" class="hero">
+    <img src="Cantora.png" alt="Cantora" class="hero">
 
-<h1>🎤 Videokê das Amigas</h1>
+    <h1>🎤 Videokê das Amigas</h1>
 
-<p class="sub">
-🎶 Escolha sua música, anote o código e venha cantar com as amigas!
-</p>
+    <p class="sub">
+        🎶 Escolha sua música, anote o código e venha cantar com as amigas!
+    </p>
 
 </div>
+
+<input
+    type="search"
+    id="busca"
+    placeholder="Ex.: Roberto Carlos, Evidências ou 4714"
+    autocomplete="off"
+    autofocus
+>
+
+<div class="total" id="total"></div>
+
+<div id="lista"></div>
+
+<script src="musicas.js"></script>
+
+<script>
+
+const busca = document.getElementById('busca');
+const lista = document.getElementById('lista');
+const total = document.getElementById('total');
+
+const normalizar = s =>
+(s ?? '')
+.toString()
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g,'')
+.toLowerCase()
+.trim();
+
+const escapar = s =>
+(s ?? '')
+.toString()
+.replace(/[&<>"]/g,
+c => ({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;'
+}[c]));
+
+function buscar(){
+
+    const termo = normalizar(busca.value);
+
+    if(!termo){
+
+        total.textContent =
+        `${musicas.length.toLocaleString('pt-BR')} músicas no catálogo`;
+
+        lista.innerHTML =
+        '<div class="aviso">Digite um cantor, uma música ou um código para começar.</div>';
+
+        return;
+    }
+
+    const resultado = musicas.filter(x =>
+
+        normalizar(x.codigo).includes(termo) ||
+        normalizar(x.cantor).includes(termo) ||
+        normalizar(x.musica).includes(termo)
+
+    );
+
+    const exibidos = resultado.slice(0,200);
+
+    total.textContent =
+        resultado.length
+        ? `${resultado.length.toLocaleString('pt-BR')} resultado(s) encontrado(s)`
+        : 'Nenhum resultado encontrado';
+
+    lista.innerHTML = exibidos.map(x => `
+        <article class="card">
+            <div class="codigo">${escapar(x.codigo)}</div>
+            <div class="cantor">${escapar(x.cantor)}</div>
+            <div class="musica">${escapar(x.musica)}</div>
+        </article>
+    `).join('');
+
+}
+
+busca.addEventListener('input', buscar);
+
+buscar();
+
+</script>
+
+</body>
+</html>
