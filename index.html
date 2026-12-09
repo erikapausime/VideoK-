@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Videokê das Amigas</title>
+<title>🎤 Videokê das Amigas</title>
 
 <style>
 
@@ -13,7 +13,7 @@
     --ink:#222;
     --muted:#666;
     --bg:#f4f4f4;
-    --card:#fff;
+    --card:#ffffff;
     --border:#d8d8d8;
 }
 
@@ -40,15 +40,15 @@ body{
     max-width:80%;
     border-radius:20px;
     margin-bottom:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,.2);
+    box-shadow:0 4px 12px rgba(0,0,0,.20);
 }
 
 h1{
     text-align:center;
-    margin:10px 0;
     color:var(--red);
     font-size:42px;
     font-weight:bold;
+    margin:10px 0;
 }
 
 .sub{
@@ -70,7 +70,7 @@ h1{
 
 #busca:focus{
     border-color:var(--red);
-    box-shadow:0 0 0 3px rgba(214,40,40,.12);
+    box-shadow:0 0 0 3px rgba(229,57,53,.12);
 }
 
 .total{
@@ -131,7 +131,6 @@ h1{
 }
 
 </style>
-
 </head>
 
 <body>
@@ -147,7 +146,7 @@ h1{
     <h1>🎤 Videokê das Amigas</h1>
 
     <p class="sub">
-        11.999 músicas • escolha, cante e divirta-se!
+        🎶 Escolha sua música, anote o código e venha cantar com as amigas!
     </p>
 
 </div>
@@ -210,42 +209,4 @@ function buscar(){
 
         normalizar(x.codigo).includes(termo) ||
         normalizar(x.cantor).includes(termo) ||
-        normalizar(x.musica).includes(termo)
-
-    );
-
-    const exibidos = resultado.slice(0,200);
-
-    total.textContent =
-    resultado.length
-    ? `${resultado.length.toLocaleString('pt-BR')} resultado(s) encontrado(s)`
-    : 'Nenhum resultado encontrado';
-
-    lista.innerHTML = exibidos.map(x => `
-        <article class="card">
-
-            <div class="codigo">
-                ${escapar(x.codigo)}
-            </div>
-
-            <div class="cantor">
-                ${escapar(x.cantor)}
-            </div>
-
-            <div class="musica">
-                ${escapar(x.musica)}
-            </div>
-
-        </article>
-    `).join('');
-
-}
-
-busca.addEventListener('input', buscar);
-
-buscar();
-
-</script>
-
-</body>
-</html>
+        
